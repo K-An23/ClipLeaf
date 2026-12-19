@@ -1,0 +1,6 @@
+/bin/
+/data/
+.slidep/
+*.user
+*.pdb
+*.zip

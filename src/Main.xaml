@@ -1,0 +1,141 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="摘页 · ClipLeaf" Width="950" Height="680" MinWidth="760" MinHeight="480"
+ WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="14"
+ Background="#F5F7F8" Foreground="#203336" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#285652"/>
+   <Setter Property="Background" Value="#EAF3F1"/>
+   <Setter Property="Padding" Value="13,7"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="B" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="6">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.75"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.55"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.5"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ListBoxItem">
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+    <Border x:Name="Item" CornerRadius="6" Background="Transparent"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Item" Property="Background" Value="#F0F5F4"/></Trigger>
+     <Trigger Property="IsSelected" Value="True"><Setter TargetName="Item" Property="Background" Value="#DFF1EB"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Padding" Value="9,4"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="FontSize" Value="13"/>
+  </Style>
+ </Window.Resources>
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="214"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Background="White" BorderBrush="#E0E7E6" BorderThickness="0,0,1,0" Padding="18,24,18,18">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+     <StackPanel Orientation="Horizontal" Margin="6,0,0,26">
+      <Border Background="#126E60" CornerRadius="9" Width="34" Height="34">
+       <Path Fill="White" Data="M9,7 L25,7 L25,26 L17,21 L9,26 Z"/>
+      </Border>
+      <TextBlock Text="摘页" FontSize="22" FontWeight="Bold" Margin="10,0,7,0"/>
+      <TextBlock Text="ClipLeaf" FontSize="12" VerticalAlignment="Center" Foreground="#69817D" Margin="0,5,0,0"/>
+     </StackPanel>
+     <TextBlock Text="标签" FontSize="13" Foreground="#627877" Margin="10,0,0,9"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="5,15,5,0">
+     <Separator Background="#E2EAE8" Margin="0,0,0,13"/>
+     <TextBlock Text="下次摘录使用" Foreground="#687C7B" FontSize="12"/>
+     <TextBlock Name="Current" FontWeight="Bold" TextTrimming="CharacterEllipsis" Margin="0,4,0,11"/>
+     <TextBlock Name="Keys" LineHeight="23" FontSize="12" Foreground="#426360"/>
+     <CheckBox Name="Mark" Content="同步高亮 Zotero 原文" FontSize="12" Margin="0,14,0,12"/>
+     <Button Name="Folder" Content="打开数据文件夹" FontSize="13"/>
+    </StackPanel>
+    <ListBox Name="Tags" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+     <ListBox.ItemTemplate><DataTemplate>
+      <DockPanel Margin="11,10">
+       <Ellipse Width="9" Height="9" Fill="{Binding Ink}" Margin="0,0,10,0"/>
+       <TextBlock DockPanel.Dock="Right" Foreground="#6D8382" Text="{Binding Count}" Margin="5,0,0,0" FontSize="12" VerticalAlignment="Center"/>
+       <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+   </DockPanel>
+  </Border>
+  <DockPanel Grid.Column="1" Margin="26,25,22,18">
+   <Grid DockPanel.Dock="Top" Margin="0,0,4,18">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBlock Name="Heading" FontWeight="Bold" FontSize="22" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+    <StackPanel Name="OutputActions" Grid.Column="1" Orientation="Horizontal">
+     <Button Name="CopyAll" Content="复制 Markdown" Margin="10,0,9,0"/>
+     <Button Name="Export" Content="导出 .md" Background="#116F61" Foreground="White"/>
+    </StackPanel>
+    <StackPanel Name="BatchActions" Grid.Column="1" Orientation="Horizontal" Visibility="Collapsed">
+     <Button Name="ClearSelection" Content="取消选择" Background="Transparent"/>
+     <Button Name="BatchEdit" Content="批量改标签" Margin="4,0,9,0" Background="#116F61" Foreground="White"/>
+     <Button Name="BatchRemove" Content="批量移除" Background="#FBECE9" Foreground="#A33F32"/>
+    </StackPanel>
+   </Grid>
+   <Grid DockPanel.Dock="Top" Margin="0,0,4,16">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Border CornerRadius="7" BorderThickness="1" BorderBrush="#D8E2E0" Background="White" Padding="12,8">
+     <Grid>
+      <TextBlock Name="Hint" Text="搜索原文、来源、标签或日期" IsHitTestVisible="False" Foreground="#758A8B"/>
+      <TextBox Name="Search" Background="Transparent" BorderThickness="0" Padding="0" VerticalContentAlignment="Center"/>
+     </Grid>
+    </Border>
+    <Button Name="Sort" Grid.Column="1" Margin="12,0,0,0" Content="最新在前 ↓" Background="#E6ECEF" Foreground="#445E62"/>
+    <Button Name="SelectAll" Grid.Column="2" Margin="9,0,0,0" Content="全选" ToolTip="选择当前筛选结果中的全部摘录"/>
+   </Grid>
+   <TextBlock DockPanel.Dock="Bottom" Name="Status" Margin="3,10,0,0" Foreground="#587573" FontSize="12" TextWrapping="Wrap"/>
+   <Grid>
+    <ListBox Name="Cards" SelectionMode="Multiple" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.VirtualizationMode="Recycling">
+     <ListBox.ItemTemplate><DataTemplate>
+      <Border Margin="0,0,4,13" CornerRadius="9" BorderThickness="1">
+       <Border.Style><Style TargetType="Border">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#E1E9E8"/>
+        <Style.Triggers>
+         <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+          <Setter Property="Background" Value="#F1FBF7"/>
+          <Setter Property="BorderBrush" Value="#168374"/>
+         </DataTrigger>
+        </Style.Triggers>
+       </Style></Border.Style>
+       <Border CornerRadius="8" BorderBrush="{Binding Ink}" BorderThickness="5,0,0,0" Padding="18,13,11,15">
+        <StackPanel>
+         <DockPanel>
+          <CheckBox VerticalAlignment="Center" Margin="0,0,10,0" AutomationProperties.Name="选择摘录"
+            IsChecked="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Mode=TwoWay}"/>
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+           <Button Style="{StaticResource Link}" Tag="copy" Content="复制"/>
+           <Button Style="{StaticResource Link}" Tag="edit" Content="改标签"/>
+           <Button Style="{StaticResource Link}" Tag="remove" Content="移除" Foreground="#877373"/>
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding When}" FontSize="12" Foreground="#617979" Margin="8,0,15,0" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding Label}" Foreground="{Binding Ink}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}" FontWeight="Bold" VerticalAlignment="Center"/>
+         </DockPanel>
+         <TextBlock Text="{Binding Body}" TextWrapping="Wrap" FontSize="16" LineHeight="27" Margin="0,10,9,12"/>
+         <TextBlock Text="{Binding Origin}" ToolTip="{Binding Detail}" TextWrapping="Wrap" FontSize="12" Foreground="#647A7C" Margin="0,0,8,0"/>
+        </StackPanel>
+       </Border>
+      </Border>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+     <TextBlock Name="EmptyTitle" Text="选中一句值得留下的话" FontWeight="Bold" HorizontalAlignment="Center" FontSize="20"/>
+     <TextBlock Name="EmptyHelp" TextAlignment="Center" LineHeight="27" Margin="0,12,0,0" Foreground="#627A78"/>
+    </StackPanel>
+   </Grid>
+  </DockPanel>
+ </Grid>
+</Window>
